@@ -1,4 +1,5 @@
 import SplitIntro from "./SplitIntro";
+import ImageLightbox from "./ImageLightbox";
 import React, { useEffect, useState } from "react";
 
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -91,6 +92,7 @@ const Projects = () => {
 
   return (
     <section className="project-section-main-header container">
+      <ImageLightbox watch={name} />
       {showIntro && (
         <SplitIntro animateOut={animateOut}>
           <div
