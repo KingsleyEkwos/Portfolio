@@ -237,10 +237,10 @@ const Projects = () => {
               </div>
 
               <div className="col-md-6 col-12  project-image first-image-project">
-                <img
-                  src="/images/Image.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/dnextgen/hero.mp4"
+                  poster="/videos/dnextgen/hero.jpg"
+                  label="DNextgen home page"
                 />
               </div>
 
@@ -253,18 +253,26 @@ const Projects = () => {
               </div>
 
               <div className="col-md-6 col-12  project-image">
-                <img
-                  src="/images/dnextgen/Image-2.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/dnextgen/services.mp4"
+                  poster="/videos/dnextgen/services.jpg"
+                  label="DNextgen services section"
                 />
               </div>
 
               <div className="col-md-6 col-12  project-image">
-                <img
-                  src="/images/dnextgen/Image-3.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/dnextgen/youth-stats.mp4"
+                  poster="/videos/dnextgen/youth-stats.jpg"
+                  label="DNextgen youth employment stats"
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <ProjectVideo
+                  src="/videos/dnextgen/testimonials.mp4"
+                  poster="/videos/dnextgen/testimonials.jpg"
+                  label="DNextgen testimonials"
                 />
               </div>
 
