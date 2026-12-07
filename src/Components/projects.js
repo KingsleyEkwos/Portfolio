@@ -9,7 +9,9 @@ const Projects = () => {
 
   const navigate = useNavigate();
   useEffect(() => {
-    if (name === "dnextgen") {
+    if (name === "gameup") {
+      return;
+    } else if (name === "dnextgen") {
       return;
     } else if (name === "memora") {
       return;
@@ -31,6 +33,7 @@ const Projects = () => {
   }, []);
 
   const websiteLinks = {
+    gameup: "",
     dnextgen: "https://dnextgen.org",
     forthegeng: "https://forthegengonly.com",
     memora: "",
@@ -104,7 +107,9 @@ const Projects = () => {
             }}
           >
             <h1 className="rotating-text">
-              {name === "dnextgen" ? (
+              {name === "gameup" ? (
+                <span className="highlighted-word">Gameup</span>
+              ) : name === "dnextgen" ? (
                 <span className="highlighted-word">Dnextgen</span>
               ) : name === "memora" ? (
                 <span className="highlighted-word">Memora</span>
@@ -164,6 +169,125 @@ const Projects = () => {
           </li>
         </ul>
       </nav>
+
+      {name === "gameup" && (
+        <article className="project-horizontal pt-5">
+          <div>
+            <div className="d-flex gap-3 project-horizontal-row">
+              <div
+                className="col-md-6 col-12 project-text"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexDirection: "column",
+                  marginRight: "1.2rem",
+                }}
+              >
+                <div>
+                  <h1 className="mb-4">Gameup Academy</h1>
+                  <p
+                    style={{
+                      lineHeight: "2rem",
+                    }}
+                  >
+                    GameUp Academy is a learning platform that helps people
+                    develop game creation skills through practical projects,
+                    guided career pathways, and verified skill progression.
+                    Learners build real-world experience, earn credentials, and
+                    showcase their work in a professional portfolio.
+                  </p>
+                  <p
+                    style={{
+                      lineHeight: "2rem",
+                    }}
+                  >
+                    The experience follows one loop: Learn → Make → Prove →
+                    Progress → Earn.
+                  </p>
+                </div>
+                <div className="about-project-details">
+                  <div
+                    style={{
+                      borderBottom: "1px solid #cecece",
+                    }}
+                    className="pb-3"
+                  >
+                    <h2 className="mt-5">About Project</h2>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      borderBottom: "1px solid #cecece",
+                    }}
+                    className="mt-4 pb-4"
+                  >
+                    <h4>Role</h4> <h4>Designer</h4>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      borderBottom: "1px solid #cecece",
+                    }}
+                    className="mt-4 pb-4"
+                  >
+                    <h4>Year</h4> <h4>2026</h4>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-md-6 col-12  project-image first-image-project">
+                <ProjectVideo
+                  src="/videos/gameup/hero.mp4"
+                  poster="/videos/gameup/hero.jpg"
+                  label="Gameup Academy home page"
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <img
+                  src="/images/gameup/showcase.jpg"
+                  className="img-fluid w-100"
+                  alt="..."
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <ProjectVideo
+                  src="/videos/gameup/community.mp4"
+                  poster="/videos/gameup/community.jpg"
+                  label="Gameup Academy community globe"
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <ProjectVideo
+                  src="/videos/gameup/podcast.mp4"
+                  poster="/videos/gameup/podcast.jpg"
+                  label="Gameup Academy podcast section"
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <img
+                  src="/images/gameup/impact.jpg"
+                  className="img-fluid w-100"
+                  alt="..."
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <ProjectVideo
+                  src="/videos/gameup/testimonials.mp4"
+                  poster="/videos/gameup/testimonials.jpg"
+                  label="Gameup Academy testimonials"
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
 
       {name === "dnextgen" && (
         <article className="project-horizontal pt-5">
