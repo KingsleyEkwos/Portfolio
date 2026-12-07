@@ -1064,24 +1064,24 @@ const Projects = () => {
                 </div>
               </div>
               <div className="col-md-6 col-12  project-image first-image-project">
-                <img
-                  src="/images/Image (6).png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/aquaguard/hero1.mp4"
+                  poster="/videos/aquaguard/hero1.jpg"
+                  label="Aqua Guard home page"
                 />
               </div>
               <div className="col-md-6 col-12  project-image">
-                <img
-                  src="/images/aqua/Image Container.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/aquaguard/voices.mp4"
+                  poster="/videos/aquaguard/voices.jpg"
+                  label="Aqua Guard testimonials section"
                 />
               </div>{" "}
               <div className="col-md-6 col-12  project-image">
-                <img
-                  src="/images/aqua/Image-1.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/aquaguard/donate.mp4"
+                  poster="/videos/aquaguard/donate.jpg"
+                  label="Aqua Guard donate section"
                 />
               </div>
               <div className="col-md-6 col-12  project-image">
