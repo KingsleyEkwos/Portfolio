@@ -1,5 +1,6 @@
 import SplitIntro from "./SplitIntro";
 import introSeen from "./introSeen";
+import ScrollWords from "./ScrollWords";
 import React, { useEffect, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import Footer from "./Footer";
@@ -222,13 +223,13 @@ const Home = () => {
                 <h1 className="pb-3"> Projects</h1>
               </Fade>
               <Fade direction="up" delay={1000} triggerOnce>
-                <p>
+                <ScrollWords as="p">
                   Transforming brands with intentional design for today’s
                   evolving landscape. <br /> Challenging conventions and setting
                   new benchmarks through strategic creativity. <br />
                   Delivering every project with precision, innovation, and
                   purpose.
-                </p>
+                </ScrollWords>
               </Fade>
             </div>
             <div

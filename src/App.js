@@ -7,11 +7,13 @@ import Nav from "./Components/Nav";
 import { Route, Router, Routes } from "react-router-dom";
 import Work from "./Components/Work";
 import ScrollToTop from "./Components/ScrollToTop";
+import ScrollImages from "./Components/ScrollImages";
 
 const App = () => {
   return (
     <div className="App">
       <ScrollToTop />
+      <ScrollImages />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />

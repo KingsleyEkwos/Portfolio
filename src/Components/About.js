@@ -1,5 +1,6 @@
 import SplitIntro from "./SplitIntro";
 import introSeen from "./introSeen";
+import ScrollWords from "./ScrollWords";
 import React, { useEffect, useRef, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import Nav from "./Nav";
@@ -81,8 +82,10 @@ const About = () => {
           <div className="row">
             <div className="col-lg-6 col-md-6">
               <Fade direction="up" delay={introOnLoad ? 1700 : 400} triggerOnce>
-                <h3 className="mt-3 pb-3">The Architect of Online Presence</h3>
-                <p>
+                <ScrollWords as="h3" className="mt-3 pb-3">
+                  The Architect of Online Presence
+                </ScrollWords>
+                <ScrollWords as="p">
                   I'm Kingsley Ekwos, a product designer based in Lagos,
                   Nigeria. My work centers on creating products that are not
                   only aesthetically pleasing but also meticulously
@@ -91,7 +94,7 @@ const About = () => {
                   delivering services that consistently exceed expectations,
                   viewing each new project as an opportunity to grow and
                   challenge my existing knowledge.
-                </p>
+                </ScrollWords>
               </Fade>
             </div>{" "}
             <div className="col-1"></div>
@@ -100,7 +103,7 @@ const About = () => {
                 <img
                   alt="..."
                   src="/images/about-me.jpg"
-                  className="img-fluid w-100"
+                  className="img-fluid w-100 scroll-reveal-img"
                 />
               </div>
             </div>
