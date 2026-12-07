@@ -33,7 +33,7 @@ const Projects = () => {
   }, []);
 
   const websiteLinks = {
-    gameup: "",
+    gameup: "https://gameupacademy.com/",
     dnextgen: "https://dnextgen.org",
     forthegeng: "https://forthegengonly.com",
     memora: "",
@@ -142,7 +142,9 @@ const Projects = () => {
               </div>
             </Link>
           </li>
-          {(name === "dnextgen" || name === "forthegeng") && (
+          {(name === "gameup" ||
+            name === "dnextgen" ||
+            name === "forthegeng") && (
             <li className="nav-item project-details-list">
               <Link
                 className="nav-link d-flex align-items-centernav-active"
@@ -204,6 +206,18 @@ const Projects = () => {
                     The experience follows one loop: Learn → Make → Prove →
                     Progress → Earn.
                   </p>
+                </div>
+                <div className="mt-4 go-to-website">
+                  <a
+                    href="https://gameupacademy.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      textDecoration: "underline",
+                    }}
+                  >
+                    Visit Website
+                  </a>
                 </div>
                 <div className="about-project-details">
                   <div
