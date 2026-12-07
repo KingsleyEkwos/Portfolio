@@ -1,4 +1,5 @@
 import SplitIntro from "./SplitIntro";
+import introSeen from "./introSeen";
 import React, { useEffect, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 
@@ -56,10 +57,14 @@ const Contact = () => {
     { to: "/contact", label: "Contact" },
   ];
 
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => !introSeen.has("contact"));
+  // Content waits for the loading screen only when it plays.
+  const [introOnLoad] = useState(showIntro);
   const [animateOut, setAnimateOut] = useState(false);
 
   useEffect(() => {
+    if (!showIntro) return;
+    introSeen.add("contact");
     const timer = setTimeout(() => {
       setAnimateOut(true);
       // Remove intro from DOM after animation (0.8s)
@@ -315,7 +320,7 @@ const Contact = () => {
         <div className="contact-content container text-center">
           <article>
             <p>Contact me</p>
-            <Fade direction="up" delay={2000} triggerOnce>
+            <Fade direction="up" delay={introOnLoad ? 2000 : 200} triggerOnce>
               <h1 className="hero-heading  contact-email">
                 <a
                   href="mailto:ekwosk@gmail.com"
@@ -339,7 +344,7 @@ const Contact = () => {
           <article className="contact-socials">
             <p>connect with me on socials</p>
             <ul className="text-center socials-list">
-              <Fade direction="up" delay={2200} triggerOnce>
+              <Fade direction="up" delay={introOnLoad ? 2200 : 400} triggerOnce>
                 <li>
                   <h1 className="hero-heading social-media-list">
                     <a

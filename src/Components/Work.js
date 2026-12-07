@@ -1,4 +1,5 @@
 import SplitIntro from "./SplitIntro";
+import introSeen from "./introSeen";
 import React, { useEffect, useState } from "react";
 import Nav from "./Nav";
 import Footer from "./Footer";
@@ -6,10 +7,14 @@ import { Link } from "react-router-dom";
 import { Fade } from "react-awesome-reveal";
 
 const Work = () => {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => !introSeen.has("work"));
+  // Content waits for the loading screen only when it plays.
+  const [introOnLoad] = useState(showIntro);
   const [animateOut, setAnimateOut] = useState(false);
 
   useEffect(() => {
+    if (!showIntro) return;
+    introSeen.add("work");
     const timer = setTimeout(() => {
       setAnimateOut(true);
       // Remove intro from DOM after animation (0.8s)
@@ -51,7 +56,7 @@ const Work = () => {
       <Nav />
       <section className="container">
         <article className="pt-100 pb-100 work-header">
-          <Fade direction="up" delay={1500} triggerOnce>
+          <Fade direction="up" delay={introOnLoad ? 1500 : 200} triggerOnce>
             <h1 className="hero-heading">
               Some of the creative work I’ve enjoyed creating
             </h1>

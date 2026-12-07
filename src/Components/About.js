@@ -1,4 +1,5 @@
 import SplitIntro from "./SplitIntro";
+import introSeen from "./introSeen";
 import React, { useEffect, useRef, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import Nav from "./Nav";
@@ -19,10 +20,14 @@ const About = () => {
     });
   };
 
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => !introSeen.has("about"));
+  // Content waits for the loading screen only when it plays.
+  const [introOnLoad] = useState(showIntro);
   const [animateOut, setAnimateOut] = useState(false);
 
   useEffect(() => {
+    if (!showIntro) return;
+    introSeen.add("about");
     const timer = setTimeout(() => {
       setAnimateOut(true);
       // Remove intro from DOM after animation (0.8s)
@@ -65,7 +70,7 @@ const About = () => {
       <Nav />
       <section className="container">
         <article className="pt-100 pb-100 border-bottom about-header">
-          <Fade direction="up" delay={1500} triggerOnce>
+          <Fade direction="up" delay={introOnLoad ? 1500 : 200} triggerOnce>
             <h1 className="hero-heading-2">
               Creating beautiful, functional experiences from big ideas.
             </h1>
@@ -75,7 +80,7 @@ const About = () => {
         <article className="container pt-50 about-content">
           <div className="row">
             <div className="col-lg-6 col-md-6">
-              <Fade direction="up" delay={1700} triggerOnce>
+              <Fade direction="up" delay={introOnLoad ? 1700 : 400} triggerOnce>
                 <h3 className="mt-3 pb-3">The Architect of Online Presence</h3>
                 <p>
                   I'm Kingsley Ekwos, a product designer based in Lagos,
@@ -94,7 +99,7 @@ const About = () => {
               <div>
                 <img
                   alt="..."
-                  src="/images/IMG_6707 1.png"
+                  src="/images/about-me.jpg"
                   className="img-fluid w-100"
                 />
               </div>

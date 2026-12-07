@@ -1,4 +1,5 @@
 import SplitIntro from "./SplitIntro";
+import introSeen from "./introSeen";
 import React, { useEffect, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import Footer from "./Footer";
@@ -26,10 +27,14 @@ const Home = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => !introSeen.has("home"));
+  // Content waits for the loading screen only when it plays.
+  const [introOnLoad] = useState(showIntro);
   const [animateOut, setAnimateOut] = useState(false);
 
   useEffect(() => {
+    if (!showIntro) return;
+    introSeen.add("home");
     const timer = setTimeout(() => {
       setAnimateOut(true);
       // Remove intro from DOM after animation (0.8s)
@@ -183,7 +188,7 @@ const Home = () => {
               <div className="col-12 col-md-6 text-md-end text-start px-0 home-product-header">
                 <h1 className="text-white home-product">Product Designer</h1>
 
-                <Fade direction="up" delay={3000} triggerOnce>
+                <Fade direction="up" delay={introOnLoad ? 3000 : 300} triggerOnce>
                   <p className="text-white">
                     Crafting thoughtful, user-centered digital experiences that
                     blend creativity and functionality to bring ideas to life
@@ -197,7 +202,7 @@ const Home = () => {
           {/* Scrolling text at bottom */}
           <div className="scroll-wrapper">
             {" "}
-            <Fade direction="up" delay={3000} triggerOnce>
+            <Fade direction="up" delay={introOnLoad ? 3000 : 300} triggerOnce>
               <div className="scroll-track">
                 <h1 className="scroll-text">
                   Ekwos Kingsley • Ekwos Kingsley • Ekwos Kingsley •
