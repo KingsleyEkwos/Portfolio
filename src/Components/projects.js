@@ -612,10 +612,10 @@ const Projects = () => {
                 </div>
               </div>
               <div className="col-md-6 col-12  project-image first-image-project">
-                <img
-                  src="/images/shutup.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/shutupxdance/hero.mp4"
+                  poster="/videos/shutupxdance/hero.jpg"
+                  label="Shutupxdance home page"
                 />
               </div>
               <div className="col-md-6 col-12  project-image">
@@ -625,13 +625,6 @@ const Projects = () => {
                   alt="..."
                 />
               </div>{" "}
-              <div className="col-md-6 col-12  project-image">
-                <img
-                  src="/images/shutup/Desktop - 13 1-2.png"
-                  className="img-fluid w-100"
-                  alt="..."
-                />
-              </div>
               {/* <div className="col-md-6 col-12  project-image">
                 <img
                   src="/images/shutup/Image-10.png"
