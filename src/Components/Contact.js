@@ -1,3 +1,4 @@
+import SplitIntro from "./SplitIntro";
 import React, { useEffect, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 
@@ -83,29 +84,7 @@ const Contact = () => {
   return (
     <>
       {showIntro && (
-        <article
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: "100%",
-            height: "100%",
-            minHeight: "100vh",
-            backgroundColor: "black",
-            color: "white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "4rem",
-            fontFamily: "sans-serif",
-            overflow: "hidden",
-            zIndex: 9999,
-            transform: animateOut ? "translateY(-100%)" : "translateY(0)",
-            transition: "transform 0.8s ease-in-out",
-          }}
-        >
+        <SplitIntro animateOut={animateOut}>
           <div
             style={{
               position: "relative",
@@ -117,7 +96,7 @@ const Contact = () => {
               <span className="highlighted-word">Contact</span>
             </h1>
           </div>
-        </article>
+        </SplitIntro>
       )}
       <>
         <nav
