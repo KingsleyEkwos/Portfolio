@@ -84,7 +84,7 @@ const Contact = () => {
   return (
     <>
       {showIntro && (
-        <SplitIntro animateOut={animateOut}>
+        <SplitIntro animateOut={animateOut} background="white" textColor="black">
           <div
             style={{
               position: "relative",
@@ -93,7 +93,7 @@ const Contact = () => {
             }}
           >
             <h1 className="rotating-text">
-              <span className="highlighted-word">Contact</span>
+              <span className="highlighted-word-dark">Contact</span>
             </h1>
           </div>
         </SplitIntro>

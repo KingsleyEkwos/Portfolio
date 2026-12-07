@@ -7,7 +7,12 @@ const DURATION = 0.6; // seconds each strip takes to slide up
 const STAGGER = 0.045; // delay between one strip and the next
 const EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 
-const SplitIntro = ({ animateOut, children }) => {
+const SplitIntro = ({
+  animateOut,
+  children,
+  background = "black",
+  textColor = "white",
+}) => {
   return (
     <article
       style={{
@@ -19,7 +24,7 @@ const SplitIntro = ({ animateOut, children }) => {
         width: "100%",
         height: "100%",
         minHeight: "100vh",
-        color: "white",
+        color: textColor,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -41,7 +46,7 @@ const SplitIntro = ({ animateOut, children }) => {
             left: `${(100 / STRIPS) * i}%`,
             // 1px overlap so no thin lines show between strips
             width: `calc(${100 / STRIPS}% + 1px)`,
-            backgroundColor: "black",
+            backgroundColor: background,
             transform: animateOut ? "translateY(-100%)" : "translateY(0)",
             transition: `transform ${DURATION}s ${EASE} ${i * STAGGER}s`,
             willChange: "transform",
