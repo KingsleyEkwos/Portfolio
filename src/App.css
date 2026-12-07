@@ -397,7 +397,8 @@ ul {
   align-items: center;
 }
 
-.project-horizontal .project-image img {
+.project-horizontal .project-image img,
+.project-horizontal .project-image video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -584,7 +585,8 @@ ul {
     padding-top: 0rem !important;
     margin-top: -3rem;
   }
-  .project-horizontal .project-image img {
+  .project-horizontal .project-image img,
+  .project-horizontal .project-image video {
     object-fit: contain;
   }
   .mobile-home-margin {
@@ -816,6 +818,8 @@ ul {
 }
 
 /* Project images open in a viewer when clicked */
-.project-image img {
+.project-image img,
+.project-image video {
   cursor: zoom-in;
+  display: block;
 }

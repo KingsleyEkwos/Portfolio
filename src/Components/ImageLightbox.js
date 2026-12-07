@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 // a double-click, the +/- buttons or a pinch; drag to move around when zoomed.
 const MIN = 1;
 const MAX = 5;
-const SELECTOR = ".project-image img";
+const SELECTOR = ".project-image img, .project-image video";
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
@@ -32,7 +32,18 @@ const ImageLightbox = ({ watch }) => {
       const img = e.target.closest && e.target.closest(SELECTOR);
       if (!img) return;
       const all = Array.from(document.querySelectorAll(SELECTOR));
-      setImages(all.map((el) => ({ src: el.currentSrc || el.src, alt: el.alt })));
+      setImages(
+        all.map((el) =>
+          el.tagName === "VIDEO"
+            ? {
+                video: true,
+                src: el.dataset.src || el.currentSrc,
+                poster: el.poster,
+                alt: el.getAttribute("aria-label") || "",
+              }
+            : { src: el.currentSrc || el.src, alt: el.alt },
+        ),
+      );
       setIndex(all.indexOf(img));
       reset();
       requestAnimationFrame(() => setVisible(true));
@@ -52,7 +63,7 @@ const ImageLightbox = ({ watch }) => {
       setIndex((i) => (i + step + images.length) % images.length);
       reset();
     },
-    [images.length]
+    [images.length],
   );
 
   const zoomTo = useCallback((next, cx = 0, cy = 0) => {
@@ -65,7 +76,7 @@ const ImageLightbox = ({ watch }) => {
               // keep the point under the cursor in place
               x: cx - ((cx - p.x) * target) / s,
               y: cy - ((cy - p.y) * target) / s,
-            }
+            },
       );
       return target;
     });
@@ -151,7 +162,9 @@ const ImageLightbox = ({ watch }) => {
   };
   const onTouchMove = (e) => {
     if (e.touches.length === 2 && pinch.current) {
-      setScale(clamp((pinch.current.s * dist(e.touches)) / pinch.current.d, MIN, MAX));
+      setScale(
+        clamp((pinch.current.s * dist(e.touches)) / pinch.current.d, MIN, MAX),
+      );
     } else if (e.touches.length === 1 && drag.current) {
       const t = e.touches[0];
       moved.current = true;
@@ -228,22 +241,47 @@ const ImageLightbox = ({ watch }) => {
           cursor: scale > 1 ? (dragging ? "grabbing" : "grab") : "zoom-in",
         }}
       >
-        <img
-          key={img.src}
-          src={img.src}
-          alt={img.alt}
-          draggable={false}
-          style={{
-            maxWidth: "100%",
-            maxHeight: "100%",
-            objectFit: "contain",
-            transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale}) ${
-              visible ? "" : "scale(0.96)"
-            }`,
-            transition: dragging || pinch.current ? "none" : "transform 0.25s ease",
-            borderRadius: "4px",
-          }}
-        />
+        {img.video ? (
+          <video
+            key={img.src}
+            src={img.src}
+            poster={img.poster}
+            aria-label={img.alt}
+            muted
+            loop
+            autoPlay
+            playsInline
+            style={{
+              maxWidth: "100%",
+              maxHeight: "100%",
+              objectFit: "contain",
+              transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale}) ${
+                visible ? "" : "scale(0.96)"
+              }`,
+              transition:
+                dragging || pinch.current ? "none" : "transform 0.25s ease",
+              borderRadius: "4px",
+            }}
+          />
+        ) : (
+          <img
+            key={img.src}
+            src={img.src}
+            alt={img.alt}
+            draggable={false}
+            style={{
+              maxWidth: "100%",
+              maxHeight: "100%",
+              objectFit: "contain",
+              transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale}) ${
+                visible ? "" : "scale(0.96)"
+              }`,
+              transition:
+                dragging || pinch.current ? "none" : "transform 0.25s ease",
+              borderRadius: "4px",
+            }}
+          />
+        )}
       </div>
 
       {/* Top bar */}
@@ -273,14 +311,26 @@ const ImageLightbox = ({ watch }) => {
       {images.length > 1 && (
         <>
           <button
-            style={{ ...btn, position: "absolute", left: 16, top: "50%", marginTop: -22 }}
+            style={{
+              ...btn,
+              position: "absolute",
+              left: 16,
+              top: "50%",
+              marginTop: -22,
+            }}
             onClick={() => go(-1)}
             aria-label="Previous image"
           >
             ‹
           </button>
           <button
-            style={{ ...btn, position: "absolute", right: 16, top: "50%", marginTop: -22 }}
+            style={{
+              ...btn,
+              position: "absolute",
+              right: 16,
+              top: "50%",
+              marginTop: -22,
+            }}
             onClick={() => go(1)}
             aria-label="Next image"
           >
@@ -304,13 +354,21 @@ const ImageLightbox = ({ watch }) => {
           fontSize: "0.85rem",
         }}
       >
-        <button style={btn} onClick={() => zoomTo(scale / 1.5)} aria-label="Zoom out">
+        <button
+          style={btn}
+          onClick={() => zoomTo(scale / 1.5)}
+          aria-label="Zoom out"
+        >
           −
         </button>
         <span style={{ minWidth: 48, textAlign: "center" }}>
           {Math.round(scale * 100)}%
         </span>
-        <button style={btn} onClick={() => zoomTo(scale * 1.5)} aria-label="Zoom in">
+        <button
+          style={btn}
+          onClick={() => zoomTo(scale * 1.5)}
+          aria-label="Zoom in"
+        >
           +
         </button>
       </div>

@@ -1,4 +1,5 @@
 import SplitIntro from "./SplitIntro";
+import ProjectVideo from "./ProjectVideo";
 import ImageLightbox from "./ImageLightbox";
 import React, { useEffect, useState } from "react";
 
@@ -684,17 +685,17 @@ const Projects = () => {
                 </div>
               </div>
               <div className="col-md-6 col-12  project-image first-image-project">
-                <img
-                  src="/images/Image (4).png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/lookbook/hero.mp4"
+                  poster="/videos/lookbook/hero.jpg"
+                  label="Lookbook home page"
                 />
               </div>
               <div className="col-md-6 col-12  project-image">
-                <img
-                  src="/images/lookbook/Image Container-1.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/lookbook/male-models.mp4"
+                  poster="/videos/lookbook/male-models.jpg"
+                  label="Lookbook male models page"
                 />
               </div>{" "}
               {/* <div className="col-md-6 col-12  project-image">
@@ -711,10 +712,10 @@ const Projects = () => {
                 />
               </div>
               <div className="col-md-6 col-12  project-image">
-                <img
-                  src="/images/lookbook/Image-4.png"
-                  className="img-fluid w-100"
-                  alt="..."
+                <ProjectVideo
+                  src="/videos/lookbook/female-models.mp4"
+                  poster="/videos/lookbook/female-models.jpg"
+                  label="Lookbook female models page"
                 />
               </div>
               <div className="col-md-6 col-12  project-image">
@@ -724,6 +725,13 @@ const Projects = () => {
                   alt="..."
                 />
               </div>{" "}
+              <div className="col-md-6 col-12  project-image">
+                <ProjectVideo
+                  src="/videos/lookbook/model-portfolio.mp4"
+                  poster="/videos/lookbook/model-portfolio.jpg"
+                  label="Lookbook model portfolio"
+                />
+              </div>
               <div className="col-md-6 col-12  project-image">
                 <img
                   src="/images/lookbook/Image-6.png"
