@@ -11,6 +11,8 @@ const Projects = () => {
   useEffect(() => {
     if (name === "gameup") {
       return;
+    } else if (name === "maliyo") {
+      return;
     } else if (name === "dnextgen") {
       return;
     } else if (name === "memora") {
@@ -34,6 +36,7 @@ const Projects = () => {
 
   const websiteLinks = {
     gameup: "https://gameupacademy.com/",
+    maliyo: "https://www.maliyo.com/",
     dnextgen: "https://dnextgen.org",
     forthegeng: "https://forthegengonly.com",
     memora: "",
@@ -109,6 +112,8 @@ const Projects = () => {
             <h1 className="rotating-text">
               {name === "gameup" ? (
                 <span className="highlighted-word">Gameup</span>
+              ) : name === "maliyo" ? (
+                <span className="highlighted-word">Maliyo</span>
               ) : name === "dnextgen" ? (
                 <span className="highlighted-word">Dnextgen</span>
               ) : name === "memora" ? (
@@ -143,6 +148,7 @@ const Projects = () => {
             </Link>
           </li>
           {(name === "gameup" ||
+            name === "maliyo" ||
             name === "dnextgen" ||
             name === "forthegeng") && (
             <li className="nav-item project-details-list">
@@ -296,6 +302,114 @@ const Projects = () => {
                   src="/videos/gameup/testimonials.mp4"
                   poster="/videos/gameup/testimonials.jpg"
                   label="Gameup Academy testimonials"
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {name === "maliyo" && (
+        <article className="project-horizontal pt-5">
+          <div>
+            <div className="d-flex gap-3 project-horizontal-row">
+              <div
+                className="col-md-6 col-12 project-text"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  flexDirection: "column",
+                  marginRight: "1.2rem",
+                }}
+              >
+                <div>
+                  <h1 className="mb-4">Maliyo Games</h1>
+                  <p
+                    style={{
+                      lineHeight: "2rem",
+                    }}
+                  >
+                    Since 2012, Maliyo Games has been on a mission to build
+                    world-class games, develop exceptional talent, and help
+                    create a thriving games industry in Africa. What started as
+                    an ambitious idea in Lagos has grown into a studio working
+                    across game development, global partnerships, education,
+                    research, and industry development.
+                  </p>
+                </div>
+                <div className="mt-4 go-to-website">
+                  <a
+                    href="https://www.maliyo.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      textDecoration: "underline",
+                    }}
+                  >
+                    Visit Website
+                  </a>
+                </div>
+                <div className="about-project-details">
+                  <div
+                    style={{
+                      borderBottom: "1px solid #cecece",
+                    }}
+                    className="pb-3"
+                  >
+                    <h2 className="mt-5">About Project</h2>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      borderBottom: "1px solid #cecece",
+                    }}
+                    className="mt-4 pb-4"
+                  >
+                    <h4>Role</h4> <h4>Designer</h4>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      borderBottom: "1px solid #cecece",
+                    }}
+                    className="mt-4 pb-4"
+                  >
+                    <h4>Year</h4> <h4>2026</h4>
+                  </div>
+                </div>
+              </div>
+
+              <div className="col-md-6 col-12  project-image first-image-project">
+                <ProjectVideo
+                  src="/videos/maliyo/hero.mp4"
+                  poster="/videos/maliyo/hero.jpg"
+                  label="Maliyo Games home page"
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <img
+                  src="/images/maliyo/games.jpg"
+                  className="img-fluid w-100"
+                  alt="..."
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <img
+                  src="/images/maliyo/what-we-do.jpg"
+                  className="img-fluid w-100"
+                  alt="..."
+                />
+              </div>
+
+              <div className="col-md-6 col-12  project-image">
+                <img
+                  src="/images/maliyo/contact.jpg"
+                  className="img-fluid w-100"
+                  alt="..."
                 />
               </div>
             </div>

@@ -282,6 +282,35 @@ const Home = () => {
 
             <div className="col-lg-6 col-md-6">
               <div className="project-image-wrapper mobile-home-margin">
+                <Link to="/project/maliyo">
+                  <img
+                    src="/images/maliyo-cover.png"
+                    className="img-fluid w-100"
+                    alt="..."
+                  />
+                </Link>
+                <div className="project-view-circle">
+                  <p className="m-0">View</p>
+                </div>
+              </div>
+
+              <div style={{ borderBottom: "1px solid black" }}>
+                <h2 className="mt-4">Maliyo Games</h2>
+                <p>
+                  Building world-class games and growing Africa’s games industry
+                </p>
+              </div>
+
+              <div className="mt-3 d-flex justify-content-between">
+                <h4>Designer</h4>
+                <h4>2026</h4>
+              </div>
+            </div>
+          </div>
+
+          <div className="row pt-50 mt-lg-3">
+            <div className="col-lg-6 col-md-6">
+              <div className="project-image-wrapper">
                 <Link to="/project/dnextgen">
                   <img
                     src="/images/Frame 49.png"
@@ -306,11 +335,9 @@ const Home = () => {
                 <h4>2025</h4>
               </div>
             </div>
-          </div>
 
-          <div className="row pt-50 mt-lg-3">
             <div className="col-lg-6 col-md-6">
-              <div className="project-image-wrapper">
+              <div className="project-image-wrapper mobile-home-margin">
                 <Link to="/project/memora">
                   <img
                     src="/images/memora.png"
@@ -327,33 +354,6 @@ const Home = () => {
                 <h2 className="mt-4">Memora</h2>
                 <p>
                   Create, share, and spread the fun with Memora
-                </p>
-              </div>
-
-              <div className="mt-3 d-flex justify-content-between">
-                <h4>Designer</h4>
-                <h4>2025</h4>
-              </div>
-            </div>
-
-            <div className="col-lg-6 col-md-6">
-              <div className="project-image-wrapper mobile-home-margin">
-                <Link to="/project/shutupxdance">
-                  <img
-                    src="/images/Frame 49 (2).png"
-                    className="img-fluid w-100"
-                    alt="..."
-                  />
-                </Link>
-                <div className="project-view-circle">
-                  <p className="m-0">View</p>
-                </div>
-              </div>
-
-              <div style={{ borderBottom: "1px solid black" }}>
-                <h2 className="mt-4">Shutupxdance</h2>
-                <p>
-                  The ultimate rave party experience, live and loud
                 </p>
               </div>
 
