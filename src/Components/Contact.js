@@ -117,7 +117,7 @@ const Contact = () => {
 
             {/* Hamburger Button */}
             <button
-              className="navbar-toggler border-0 d-lg-none"
+              className="navbar-toggler border-0 d-lg-none mobile-hamburger-menu highlighted-word-dark"
               type="button"
               aria-label="Toggle navigation"
               aria-expanded={menuOpen}
