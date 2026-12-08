@@ -154,6 +154,36 @@ const Work = () => {
             {/* PROJECT 4 */}
             <div className="col-lg-6 col-md-6">
               <div className="project-image-wrapper mobile-home-margin">
+                <Link to="/project/lookbook">
+                  <img
+                    src="/images/Frame 49 (3).png"
+                    className="img-fluid w-100"
+                    alt="..."
+                  />
+                </Link>
+                <div className="project-view-circle">
+                  <p className="m-0">View</p>
+                </div>
+              </div>
+
+              <div style={{ borderBottom: "1px solid black" }}>
+                <h2 className="mt-4">Lookbook</h2>
+                <p>
+                  Bringing the best faces into the spotlight
+                </p>
+              </div>
+
+              <div className="mt-3 d-flex justify-content-between">
+                <h4>Designer</h4>
+                <h4>2025</h4>
+              </div>
+            </div>
+          </div>
+
+          <div className="row pt-50">
+            {/* PROJECT 5 */}
+            <div className="col-lg-6 col-md-6">
+              <div className="project-image-wrapper">
                 <Link to="/project/memora">
                   <img
                     src="/images/memora.png"
@@ -178,12 +208,10 @@ const Work = () => {
                 <h4>2025</h4>
               </div>
             </div>
-          </div>
 
-          <div className="row pt-50">
-            {/* PROJECT 5 */}
+            {/* PROJECT 6 */}
             <div className="col-lg-6 col-md-6">
-              <div className="project-image-wrapper">
+              <div className="project-image-wrapper mobile-home-margin">
                 <Link to="/project/forthegeng">
                   <img
                     src="/images/Frame 49 (1).png"
@@ -208,10 +236,12 @@ const Work = () => {
                 <h4>2025</h4>
               </div>
             </div>
+          </div>
 
-            {/* PROJECT 6 */}
+          <div className="row pt-50">
+            {/* PROJECT 7 */}
             <div className="col-lg-6 col-md-6">
-              <div className="project-image-wrapper mobile-home-margin">
+              <div className="project-image-wrapper">
                 <Link to="/project/shutupxdance">
                   <img
                     src="/images/Frame 49 (2).png"
@@ -228,36 +258,6 @@ const Work = () => {
                 <h2 className="mt-4">Shutupxdance</h2>
                 <p>
                   The ultimate rave party experience, live and loud
-                </p>
-              </div>
-
-              <div className="mt-3 d-flex justify-content-between">
-                <h4>Designer</h4>
-                <h4>2025</h4>
-              </div>
-            </div>
-          </div>
-
-          <div className="row pt-50">
-            {/* PROJECT 7 */}
-            <div className="col-lg-6 col-md-6">
-              <div className="project-image-wrapper">
-                <Link to="/project/lookbook">
-                  <img
-                    src="/images/Frame 49 (3).png"
-                    className="img-fluid w-100"
-                    alt="..."
-                  />
-                </Link>
-                <div className="project-view-circle">
-                  <p className="m-0">View</p>
-                </div>
-              </div>
-
-              <div style={{ borderBottom: "1px solid black" }}>
-                <h2 className="mt-4">Lookbook</h2>
-                <p>
-                  Bringing the best faces into the spotlight
                 </p>
               </div>
 

@@ -338,9 +338,9 @@ const Home = () => {
 
             <div className="col-lg-6 col-md-6">
               <div className="project-image-wrapper mobile-home-margin">
-                <Link to="/project/memora">
+                <Link to="/project/lookbook">
                   <img
-                    src="/images/memora.png"
+                    src="/images/Frame 49 (3).png"
                     className="img-fluid w-100"
                     alt="..."
                   />
@@ -351,9 +351,9 @@ const Home = () => {
               </div>
 
               <div style={{ borderBottom: "1px solid black" }}>
-                <h2 className="mt-4">Memora</h2>
+                <h2 className="mt-4">Lookbook</h2>
                 <p>
-                  Create, share, and spread the fun with Memora
+                  Bringing the best faces into the spotlight
                 </p>
               </div>
 
