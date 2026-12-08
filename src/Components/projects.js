@@ -42,7 +42,7 @@ const Projects = () => {
     memora: "",
     ignition: "",
     shutupxdance: "https://shutupxdance.com",
-    lookbook: "https://lookbook.com",
+    lookbook: "https://lookbook-blond.vercel.app",
     quickmedi: "https://quickmedi.com",
     aquaguard: "https://aquaguard.com",
   };
@@ -150,7 +150,8 @@ const Projects = () => {
           {(name === "gameup" ||
             name === "maliyo" ||
             name === "dnextgen" ||
-            name === "forthegeng") && (
+            name === "forthegeng" ||
+            name === "lookbook") && (
             <li className="nav-item project-details-list">
               <Link
                 className="nav-link d-flex align-items-centernav-active"
@@ -898,7 +899,9 @@ const Projects = () => {
                 </div>
                 <div className="mt-4 go-to-website">
                   <a
-                    href="#"
+                    href="https://lookbook-blond.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                       textDecoration: "underline",
                     }}
