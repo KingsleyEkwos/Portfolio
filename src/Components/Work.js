@@ -63,7 +63,7 @@ const Work = () => {
           </Fade>
         </article>
 
-        <article className="container">
+        <article className="container project-grid">
           <div className="row">
             {/* PROJECT 1 */}
             <div className="col-lg-6 col-md-6">

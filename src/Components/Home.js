@@ -1,7 +1,7 @@
 import SplitIntro from "./SplitIntro";
 import introSeen from "./introSeen";
 import ScrollWords from "./ScrollWords";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import Footer from "./Footer";
 import { Link, useNavigate } from "react-router-dom";
@@ -43,6 +43,46 @@ const Home = () => {
     }, 2000);
     return () => clearTimeout(timer);
   }, []);
+
+  // The hero rises in once the loading screen has lifted (or right away).
+  const [heroIn, setHeroIn] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setHeroIn(true), introOnLoad ? 2500 : 80);
+    return () => clearTimeout(t);
+  }, []);
+
+  // As you scroll, the hero stays put, drifts up a touch and dims while the
+  // projects slide up over it like a curtain.
+  const heroRef = useRef(null);
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let current = null;
+    let frame = null;
+    const tick = () => {
+      const goal = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+      if (current === null) current = goal;
+      current += (goal - current) * 0.12;
+      if (Math.abs(goal - current) < 0.0005) current = goal;
+      hero.style.setProperty("--hero-p", current.toFixed(4));
+      frame = current !== goal ? requestAnimationFrame(tick) : null;
+    };
+    const wake = () => {
+      if (frame === null) frame = requestAnimationFrame(tick);
+    };
+    wake();
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
+    return () => {
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", wake);
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const heroLine =
+    "Crafting thoughtful, user-centered digital experiences that blend creativity and functionality to bring ideas to life and solve real-world challenges";
 
   const navigate = useNavigate();
   // if (showIntro) {
@@ -132,7 +172,7 @@ const Home = () => {
   }, [showIntro]);
   return (
     <>
-      <section className="position-relative">
+      <section className={`position-relative home-page ${heroIn ? "hero-in" : "hero-wait"}`}>
         {/* <article
         style={{
           height: "100vh",
@@ -178,32 +218,46 @@ const Home = () => {
         <NavHome />
 
         <article
-          className="hero-section py-5"
+          ref={heroRef}
+          className="hero-section hero-sticky py-5"
           style={{
             backgroundImage: `url('/images/Hero-section.png')`,
           }}
         >
-          <div className="container h-100 d-flex align-items-center">
+          <div className="hero-dim" aria-hidden="true" />
+          <div className="hero-drift container h-100 d-flex align-items-center">
             <div className="row w-100 align-items-center mx-0">
               <div className="col-md-6"></div>
               <div className="col-12 col-md-6 text-md-end text-start px-0 home-product-header">
-                <h1 className="text-white home-product">Product Designer</h1>
+                <h1 className="text-white home-product">
+                  <span className="rise-mask">
+                    <span className="rise-inner" style={{ transitionDelay: "0.3s" }}>
+                      Product Designer
+                    </span>
+                  </span>
+                </h1>
 
-                <Fade direction="up" delay={introOnLoad ? 3000 : 300} triggerOnce>
-                  <p className="text-white">
-                    Crafting thoughtful, user-centered digital experiences that
-                    blend creativity and functionality to bring ideas to life
-                    and solve real-world challenges
-                  </p>
-                </Fade>
+                <p className="text-white hero-words" aria-label={heroLine}>
+                  {heroLine.split(" ").map((w, i) => (
+                    <React.Fragment key={i}>
+                      <span className="rise-mask" aria-hidden="true">
+                        <span
+                          className="rise-inner"
+                          style={{ transitionDelay: `${0.45 + i * 0.025}s` }}
+                        >
+                          {w}
+                        </span>
+                      </span>{" "}
+                    </React.Fragment>
+                  ))}
+                </p>
               </div>
             </div>
           </div>
 
           {/* Scrolling text at bottom */}
-          <div className="scroll-wrapper">
-            {" "}
-            <Fade direction="up" delay={introOnLoad ? 3000 : 300} triggerOnce>
+          <div className="scroll-wrapper hero-drift-slow">
+            <div className="hero-name-rise">
               <div className="scroll-track">
                 <h1 className="scroll-text">
                   Ekwos Kingsley • Ekwos Kingsley • Ekwos Kingsley •
@@ -212,9 +266,11 @@ const Home = () => {
                   Ekwos Kingsley • Ekwos Kingsley • Ekwos Kingsley •
                 </h1>
               </div>
-            </Fade>
+            </div>
           </div>
         </article>
+
+        <div className="home-curtain">
 
         <article className="container">
           <div className="d-flex justify-content-center home-project-header align-items-center pt-100 pb-100 gap-5">
@@ -251,7 +307,7 @@ const Home = () => {
           </div>
         </article>
 
-        <article className="container">
+        <article className="container project-grid">
           <div className="row">
             <div className="col-lg-6 col-md-6">
               <div className="project-image-wrapper">
@@ -383,6 +439,7 @@ const Home = () => {
         </article>
 
         <Footer />
+        </div>
       </section>
     </>
   );
